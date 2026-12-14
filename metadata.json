@@ -1,0 +1,6 @@
+{
+  "name": "Verdant Clash: Root & Swarm",
+  "description": "Competitive 1v1 bioluminescent garden tower defense and bug summoner arena with 40 units, 3 targeting layers, mystic gacha, and Firebase cloud save.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

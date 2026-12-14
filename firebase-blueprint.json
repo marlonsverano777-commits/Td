@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Player profile, progression, 6-unit deck, unlocked units/pets, and 1v1 stats.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Player email address (PII, owner/admin only).",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["player", "admin"],
+          "description": "Account role."
+        },
+        "goldenNectar": {
+          "type": "integer",
+          "description": "Gacha currency balance."
+        },
+        "unlockedUnits": {
+          "type": "object",
+          "description": "Map of unit ID string to star level (1-5), max 40 entries."
+        },
+        "unlockedPets": {
+          "type": "array",
+          "description": "List of unlocked pet IDs, max 6 entries."
+        },
+        "equippedDeck": {
+          "type": "array",
+          "description": "Exactly 6 equipped unit IDs."
+        },
+        "equippedPet": {
+          "type": "string",
+          "description": "Currently equipped pet ID or none.",
+          "maxLength": 64
+        },
+        "wins": {
+          "type": "integer",
+          "description": "Total 1v1 wins."
+        },
+        "losses": {
+          "type": "integer",
+          "description": "Total 1v1 losses."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "role",
+        "goldenNectar",
+        "unlockedUnits",
+        "unlockedPets",
+        "equippedDeck",
+        "equippedPet",
+        "wins",
+        "losses",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private player profile containing PII (email) and progression."
+    }
+  }
+}
